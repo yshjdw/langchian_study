@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1371</width>
+    <height>855</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>LLM Agent</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QWidget" name="historyPanel">
+    <property name="geometry">
+     <rect>
+      <x>8</x>
+      <y>8</y>
+      <width>200</width>
+      <height>771</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>160</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>200</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <layout class="QVBoxLayout" name="historyLayout">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="labelHistory">
+       <property name="text">
+        <string>历史记录</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QListWidget" name="historyList"/>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QPushButton" name="pushButtonCreateChat">
+         <property name="text">
+          <string>新对话</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonRefreshHistory">
+         <property name="text">
+          <string>刷新</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonRenameHistory">
+         <property name="text">
+          <string>重命名</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonDeleteHistory">
+         <property name="text">
+          <string>删除</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="storePanel">
+    <property name="geometry">
+     <rect>
+      <x>216</x>
+      <y>8</y>
+      <width>200</width>
+      <height>771</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>160</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>200</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <layout class="QVBoxLayout" name="storeLayout">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="labelStore">
+       <property name="text">
+        <string>储存上下文</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QListWidget" name="storeList"/>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <widget class="QPushButton" name="pushButtonRefreshContext">
+         <property name="text">
+          <string>刷新</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonRecordContext">
+         <property name="text">
+          <string>记录</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonDeleteContext">
+         <property name="text">
+          <string>删除</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonRenameContext">
+         <property name="text">
+          <string>修改</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QComboBox" name="comboBoxAI">
+    <property name="geometry">
+     <rect>
+      <x>910</x>
+      <y>630</y>
+      <width>141</width>
+      <height>22</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelAI">
+    <property name="geometry">
+     <rect>
+      <x>870</x>
+      <y>630</y>
+      <width>40</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>AI</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBoxConnectWeb">
+    <property name="geometry">
+     <rect>
+      <x>870</x>
+      <y>700</y>
+      <width>60</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>联网</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBoxReflect">
+    <property name="geometry">
+     <rect>
+      <x>930</x>
+      <y>700</y>
+      <width>71</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>深度思考</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelModel">
+    <property name="geometry">
+     <rect>
+      <x>870</x>
+      <y>670</y>
+      <width>40</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>model</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="comboBoxModel">
+    <property name="geometry">
+     <rect>
+      <x>910</x>
+      <y>670</y>
+      <width>141</width>
+      <height>22</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBoxStream">
+    <property name="geometry">
+     <rect>
+      <x>1000</x>
+      <y>700</y>
+      <width>81</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>stream模式</string>
+    </property>
+   </widget>
+   <widget class="QTextEdit" name="chatView">
+    <property name="geometry">
+     <rect>
+      <x>425</x>
+      <y>27</y>
+      <width>631</width>
+      <height>551</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+      <horstretch>1</horstretch>
+      <verstretch>1</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="lineWrapMode">
+     <enum>QTextEdit::LineWrapMode::WidgetWidth</enum>
+    </property>
+    <property name="readOnly">
+     <bool>true</bool>
+    </property>
+    <property name="placeholderText">
+     <string>对话内容将显示在这里…</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelChat">
+    <property name="geometry">
+     <rect>
+      <x>425</x>
+      <y>9</y>
+      <width>36</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>当前对话</string>
+    </property>
+   </widget>
+   <widget class="QPlainTextEdit" name="inputEdit">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>661</y>
+      <width>431</width>
+      <height>90</height>
+     </rect>
+    </property>
+    <property name="placeholderText">
+     <string>输入消息… (Enter 发送，Shift+Enter 换行，可粘贴/拖入图片)</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelImages">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>583</y>
+      <width>200</width>
+      <height>14</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>图片附件（可选）</string>
+    </property>
+   </widget>
+   <widget class="QListWidget" name="imagePreviewList">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>599</y>
+      <width>431</width>
+      <height>56</height>
+     </rect>
+    </property>
+    <property name="toolTip">
+     <string>待发送的图片，双击可移除；支持从文件添加、粘贴、拖入</string>
+    </property>
+    <property name="verticalScrollBarPolicy">
+     <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+    </property>
+    <property name="horizontalScrollBarPolicy">
+     <enum>Qt::ScrollBarPolicy::ScrollBarAsNeeded</enum>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>44</width>
+      <height>44</height>
+     </size>
+    </property>
+    <property name="movement">
+     <enum>QListView::Movement::Static</enum>
+    </property>
+    <property name="flow">
+     <enum>QListView::Flow::LeftToRight</enum>
+    </property>
+    <property name="isWrapping" stdset="0">
+     <bool>false</bool>
+    </property>
+    <property name="resizeMode">
+     <enum>QListView::ResizeMode::Adjust</enum>
+    </property>
+    <property name="spacing">
+     <number>4</number>
+    </property>
+    <property name="viewMode">
+     <enum>QListView::ViewMode::IconMode</enum>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="sendButton">
+    <property name="geometry">
+     <rect>
+      <x>900</x>
+      <y>730</y>
+      <width>151</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>72</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="text">
+     <string>发送</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButtonRetreateChat">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>758</y>
+      <width>80</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>撤回上一问答</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButtonAddImage">
+    <property name="geometry">
+     <rect>
+      <x>518</x>
+      <y>758</y>
+      <width>90</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="toolTip">
+     <string>添加图片（也可在输入框直接粘贴/拖入）</string>
+    </property>
+    <property name="text">
+     <string>＋ 图片</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="labelVisionHint">
+    <property name="geometry">
+     <rect>
+      <x>710</x>
+      <y>760</y>
+      <width>240</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string>color:#9e9e9e;</string>
+    </property>
+    <property name="text">
+     <string>当前模型不支持图片时按钮会变灰</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButtonReloadTools">
+    <property name="geometry">
+     <rect>
+      <x>620</x>
+      <y>760</y>
+      <width>80</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>工具刷新</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>1060</x>
+      <y>10</y>
+      <width>40</width>
+      <height>12</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>跳转</string>
+    </property>
+   </widget>
+   <widget class="QListWidget" name="listWidgetTpToChat">
+    <property name="geometry">
+     <rect>
+      <x>1060</x>
+      <y>30</y>
+      <width>301</width>
+      <height>551</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBoxShowToolInfo">
+    <property name="geometry">
+     <rect>
+      <x>1080</x>
+      <y>700</y>
+      <width>91</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>显示工具信息</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBoxToolsPrefer">
+    <property name="geometry">
+     <rect>
+      <x>1080</x>
+      <y>730</y>
+      <width>71</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Tools 优先</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1371</width>
+     <height>17</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuagent">
+    <property name="title">
+     <string>开始</string>
+    </property>
+   </widget>
+   <addaction name="menuagent"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

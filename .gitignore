@@ -1,0 +1,59 @@
+# Python / env
+.venv/
+.venv_old_bak/
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local private / backups
+*.bak
+*.private.bak
+tools_config/ssh_config.private.*
+tools_config/*.local.py
+
+# Runtime data & chat history (may contain private content)
+data/
+contexts/
+store_context/
+store_contexts/
+temp_context_json/
+test.db
+*.db
+
+# Experiments / non-core / local notes
+exe_version/
+test_agent/
+output/
+hello.ipynb
+hello.py
+test.py
+old.py
+ai_class_3.py
+ai_class_4.py
+bastion_proxy.py
+bastion_ssh.py
+browser_auto.js
+browser_script.txt
+merge_and_select_top25.py
+top25_relax_only.py
+transform_txt_to_mysql.py
+pipeline_flowchart_v3.html
+TBMB.itp
+sample*.txt
+random*.txt
+edge*.txt
+aaaaa.txt
+815398607375.json
+llm_agent.py.bak
+ui_mainwindow.py.bak

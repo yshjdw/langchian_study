@@ -1,0 +1,2 @@
+# 本目录可放 Android 工具私有 .env（含 SDK / JDK 路径等敏感或本机路径）
+# 请复制 .env.example 为 .env 后填写；不要把真实 .env 提交到版本库。
